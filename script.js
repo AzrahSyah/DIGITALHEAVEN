@@ -227,7 +227,10 @@ function hideLoading() {
 
         try {
 
-            if (!document.fullscreenElement) {
+            if (
+    !document.fullscreenElement &&
+    !document.webkitFullscreenElement
+) {
 
                 if (videoContainer.requestFullscreen) {
                     await videoContainer.requestFullscreen();
