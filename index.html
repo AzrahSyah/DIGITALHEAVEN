@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DIGITAL HEAVEN | Immersive Storytelling</title>
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">EXPERIENCE<span>360</span></div>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#experience">Experience</a>
+    <a href="about.html">About</a>
+</nav>
+    </header>
+
+    <!-- Main Landing Section -->
+    <main>
+
+        <section class="hero" id="home">
+
+    <div class="hero-layout">
+
+        <!-- Left: Hero Content -->
+        <div class="hero-content">
+
+            <p class="eyebrow">A NEW WAY TO EXPERIENCE STORIES</p>
+
+            <h1>
+                DIGITAL HEAVEN<br>
+                <span>A 360 Experience</span>
+            </h1>
+
+            <p class="hero-description">
+                Experience immersive 360-degree storytelling.
+                Explore the environment, discover the story,
+                and become part of the experience.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#experience" class="primary-button">
+                    Explore Experience
+                </a>
+
+                <a href="about.html" class="secondary-button">
+    Learn More
+</a>
+            </div>
+
+        </div>
+
+        <!-- Right: Hero Image -->
+        <div class="hero-image-container">
+
+            <img
+                src="images/hero-image.webp"
+                alt="Immersa360 immersive animation preview"
+                class="hero-image">
+
+        </div>
+
+    </div>
+
+</section>
+
+        
+<!-- Video Experience Section -->
+<section class="experience" id="experience">
+
+    <div class="section-heading">
+        <p class="eyebrow">IMMERSIVE EXPERIENCE</p>
+        <h2>Enter the Story</h2>
+        <p>
+            Explore the environment and experience the story
+            from a first-person perspective.
+        </p>
+    </div>
+
+    <div class="video-container">
+
+    <!-- Video element outside A-Frame -->
+    <video
+        id="video360"
+        preload="auto"
+        playsinline
+        webkit-playsinline
+        crossorigin="anonymous"
+        style="display: none;">
+    </video>
+
+        <!-- A-Frame 360 Degree Scene -->
+        <a-scene
+            embedded
+            vr-mode-ui="enabled: false"
+            device-orientation-permission-ui="enabled: true"
+            renderer="antialias: true; colorManagement: true"
+            loading-screen="enabled: false">
+
+
+            <!-- 360 Degree Video Sphere -->
+            <a-videosphere
+                src="#video360"
+                rotation="0 -90 0">
+            </a-videosphere>
+
+            <!-- Viewer Camera -->
+            <a-camera
+    position="0 0 0"
+    look-controls="enabled: true"
+    wasd-controls="enabled: false">
+
+    <!-- VR Buffering Indicator -->
+    <a-entity
+        id="vrLoadingIndicator"
+        position="0 0 -2"
+        visible="false">
+
+        <!-- Dark Background -->
+        <a-plane
+            position="0 0 0"
+            width="2.2"
+            height="0.9"
+            material="color: #101114; opacity: 0.8; transparent: true; side: double;">
+        </a-plane>
+
+        <!-- Rotating Loading Ring -->
+        <a-torus
+            position="0 0.18 0.02"
+            radius="0.13"
+            radius-tubular="0.018"
+            color="#ffffff"
+            material="shader: flat"
+            animation="property: rotation; to: 0 0 360; loop: true; dur: 1000; easing: linear">
+        </a-torus>
+
+        <!-- Loading Message -->
+        <a-text
+            id="vrLoadingText"
+            value="Buffering... Please wait."
+            position="0 -0.2 0.02"
+            align="center"
+            color="#ffffff"
+            width="2.5"
+            font="roboto">
+        </a-text>
+
+    </a-entity>
+
+</a-camera>
+
+        </a-scene>
+
+        <!-- Initial Play Overlay -->
+        <div class="video-overlay" id="videoOverlay">
+
+            <div class="play-symbol">▶</div>
+
+            <h3>Your 360° Experience</h3>
+
+            <p>
+                Click below to begin exploring.
+            </p>
+
+            <button id="startVideo" class="primary-button">
+                Start Experience
+            </button>
+
+            <span class="video-tag">
+                360° MONOSCOPIC VIDEO
+            </span>
+
+        </div>
+
+        <div class="loading-indicator" id="loadingIndicator">
+        <div class="loading-spinner"></div>
+        <p id="loadingMessage">Preparing your experience...</p>
+    </div>
+
+    </div>
+
+    <div class="playback-controls">
+
+    <button id="pauseButton" class="control-button" disabled>
+        ⏸ Pause
+    </button>
+
+    <button id="restartButton" class="control-button" disabled>
+        ↻ Restart
+    </button>
+
+</div>
+
+
+    <!-- video quality-->
+
+    <div class="quality-control">
+    <div class="quality-label">
+        <span class="quality-icon">⚙</span>
+        <label for="qualitySelector">Video Quality</label>
+    </div>
+
+    <select id="qualitySelector" disabled>
+        <option value="auto">Auto</option>
+        <option value="360">360p</option>
+        <option value="480">480p</option>
+        <option value="720">720p</option>
+        <option value="1080">1080p</option>
+        <option value="1440">1440p (2K)</option>
+        <option value="2160">2160p (4K)</option>
+    </select>
+
+    <span id="qualityStatus">Loading quality...</span>
+</div>
+
+    <!-- Viewing Information -->
+    <div class="video-controls-info">
+
+        <div>
+            <h3>Immersive 360 Storytelling</h3>
+
+            <p>
+                Drag your mouse to look around the environment.
+                On smartphones, move your screen around.
+            </p>
+        </div>
+
+        <button class="vr-button" id="vrButton">
+            Enter VR Mode
+        </button>
+
+    </div>
+
+    <!-- 360 Viewing Guide -->
+<div class="viewing-guide">
+
+    <div class="viewing-guide-heading">
+        <p class="eyebrow">HOW TO EXPERIENCE</p>
+        <h3>Explore in 360°:</h3>
+    </div>
+
+    <div class="viewing-guide-image">
+
+        <img
+            src="images/viewing-guide.webp"
+            alt="Instructions for experiencing a 360-degree video">
+
+    </div>
+
+</div>
+
+</section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>FYP 2026/2027 || NUR ISYAH AZRAH BINTI TOIPI || </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
