@@ -210,7 +210,49 @@ startButton.addEventListener("click", async function () {
 
         console.log("360 video started successfully!");
 
-        // Enter and exit normal fullscreen mode
+// Update button label when fullscreen changes
+function updateFullscreenButton() {
+    const isFullscreen =
+        document.fullscreenElement ||
+        document.webkitFullscreenElement;
+
+    fullscreenButton.textContent = isFullscreen
+        ? "✕ Exit Fullscreen"
+        : "⛶ Fullscreen Mode";
+}
+
+document.addEventListener("fullscreenchange", updateFullscreenButton);
+document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
+
+
+// Start video without automatically entering VR mode
+startButton.addEventListener("click", async function () {
+
+    try {
+
+        // Start video playback following the user's tap
+        await video.play();
+
+        videoOverlay.classList.add("hidden");
+        pauseButton.disabled = false;
+        restartButton.disabled = false;
+        pauseButton.textContent = "⏸ Pause";
+
+        console.log("360 video started successfully!");
+
+    } catch (error) {
+
+        console.error("Video playback failed:", error);
+
+        alert(
+            "Unable to play the video. Please check the streaming files."
+        );
+
+    }
+
+});
+
+                // Enter and exit normal fullscreen mode
 fullscreenButton.addEventListener("click", async function () {
 
     try {
@@ -236,57 +278,6 @@ fullscreenButton.addEventListener("click", async function () {
         console.error("Fullscreen error:", error);
     }
 
-});
-
-// Update button label when fullscreen changes
-function updateFullscreenButton() {
-    const isFullscreen =
-        document.fullscreenElement ||
-        document.webkitFullscreenElement;
-
-    fullscreenButton.textContent = isFullscreen
-        ? "✕ Exit Fullscreen"
-        : "⛶ Fullscreen Mode";
-}
-
-document.addEventListener("fullscreenchange", updateFullscreenButton);
-document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
-
-        // Enter VR mode
-        if (scene.hasLoaded && !scene.is("vr-mode")) {
-
-            try {
-
-                await scene.enterVR();
-
-                console.log("Entered VR mode successfully!");
-
-            } catch (vrError) {
-
-                console.error("Unable to enter VR mode:", vrError);
-
-                console.log(
-                    "Video is still playing in normal 360 mode."
-                );
-
-            }
-
-        }
-
-    } catch (error) {
-
-        console.error("Video playback failed:", error);
-
-        alert(
-            "Unable to play the video. Please check the streaming files."
-        );
-
-    }
-
-
-
-
-    
 });
 
 
