@@ -16,6 +16,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const restartButton = document.getElementById("restartButton");
     const vrButton = document.getElementById("vrButton");
     const scene = document.querySelector("a-scene");
+    const fullscreenButton = document.getElementById("fullscreenButton");
+    const videoContainer = document.querySelector(".video-container");
 
     
 
@@ -207,6 +209,48 @@ startButton.addEventListener("click", async function () {
         pauseButton.textContent = "⏸ Pause";
 
         console.log("360 video started successfully!");
+
+        // Enter and exit normal fullscreen mode
+fullscreenButton.addEventListener("click", async function () {
+
+    try {
+        if (!document.fullscreenElement) {
+
+            if (videoContainer.requestFullscreen) {
+                await videoContainer.requestFullscreen();
+
+            } else if (videoContainer.webkitRequestFullscreen) {
+                videoContainer.webkitRequestFullscreen();
+            }
+
+        } else {
+            if (document.exitFullscreen) {
+                await document.exitFullscreen();
+
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
+        }
+
+    } catch (error) {
+        console.error("Fullscreen error:", error);
+    }
+
+});
+
+// Update button label when fullscreen changes
+function updateFullscreenButton() {
+    const isFullscreen =
+        document.fullscreenElement ||
+        document.webkitFullscreenElement;
+
+    fullscreenButton.textContent = isFullscreen
+        ? "✕ Exit Fullscreen"
+        : "⛶ Fullscreen Mode";
+}
+
+document.addEventListener("fullscreenchange", updateFullscreenButton);
+document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
 
         // Enter VR mode
         if (scene.hasLoaded && !scene.is("vr-mode")) {
