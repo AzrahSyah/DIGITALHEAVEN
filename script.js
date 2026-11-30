@@ -194,91 +194,82 @@ function hideLoading() {
 
 }
 
-    
-// Start video and enter VR mode
-startButton.addEventListener("click", async function () {
 
-    try {
+    // Start video without automatically entering VR mode
+    startButton.addEventListener("click", async function () {
 
-        // Start video playback following the user's tap
-        await video.play();
+        try {
 
-        videoOverlay.classList.add("hidden");
-        pauseButton.disabled = false;
-        restartButton.disabled = false;
-        pauseButton.textContent = "⏸ Pause";
+            // Start video playback following the user's tap
+            await video.play();
 
-        console.log("360 video started successfully!");
+            videoOverlay.classList.add("hidden");
+            pauseButton.disabled = false;
+            restartButton.disabled = false;
+            pauseButton.textContent = "⏸ Pause";
 
-// Update button label when fullscreen changes
-function updateFullscreenButton() {
-    const isFullscreen =
-        document.fullscreenElement ||
-        document.webkitFullscreenElement;
+            console.log("360 video started successfully!");
 
-    fullscreenButton.textContent = isFullscreen
-        ? "✕ Exit Fullscreen"
-        : "⛶ Fullscreen Mode";
-}
+        } catch (error) {
 
-document.addEventListener("fullscreenchange", updateFullscreenButton);
-document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
+            console.error("Video playback failed:", error);
 
+            alert(
+                "Unable to play the video. Please check the streaming files."
+            );
 
-// Start video without automatically entering VR mode
-startButton.addEventListener("click", async function () {
-
-    try {
-
-        // Start video playback following the user's tap
-        await video.play();
-
-        videoOverlay.classList.add("hidden");
-        pauseButton.disabled = false;
-        restartButton.disabled = false;
-        pauseButton.textContent = "⏸ Pause";
-
-        console.log("360 video started successfully!");
-
-    } catch (error) {
-
-        console.error("Video playback failed:", error);
-
-        alert(
-            "Unable to play the video. Please check the streaming files."
-        );
-
-    }
-
-});
-
-                // Enter and exit normal fullscreen mode
-fullscreenButton.addEventListener("click", async function () {
-
-    try {
-        if (!document.fullscreenElement) {
-
-            if (videoContainer.requestFullscreen) {
-                await videoContainer.requestFullscreen();
-
-            } else if (videoContainer.webkitRequestFullscreen) {
-                videoContainer.webkitRequestFullscreen();
-            }
-
-        } else {
-            if (document.exitFullscreen) {
-                await document.exitFullscreen();
-
-            } else if (document.webkitExitFullscreen) {
-                document.webkitExitFullscreen();
-            }
         }
 
-    } catch (error) {
-        console.error("Fullscreen error:", error);
+    });
+
+    // Enter and exit normal fullscreen mode
+    fullscreenButton.addEventListener("click", async function () {
+
+        try {
+
+            if (!document.fullscreenElement) {
+
+                if (videoContainer.requestFullscreen) {
+                    await videoContainer.requestFullscreen();
+
+                } else if (videoContainer.webkitRequestFullscreen) {
+                    videoContainer.webkitRequestFullscreen();
+                }
+
+            } else {
+
+                if (document.exitFullscreen) {
+                    await document.exitFullscreen();
+
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                }
+
+            }
+
+        } catch (error) {
+
+            console.error("Fullscreen error:", error);
+
+        }
+
+    });
+
+    // Update button label when fullscreen changes
+    function updateFullscreenButton() {
+
+        const isFullscreen =
+            document.fullscreenElement ||
+            document.webkitFullscreenElement;
+
+        fullscreenButton.textContent = isFullscreen
+            ? "✕ Exit Fullscreen"
+            : "⛶ Fullscreen Mode";
+
     }
 
-});
+    document.addEventListener("fullscreenchange", updateFullscreenButton);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
 
 
 // Pause and Resume
